@@ -8,19 +8,29 @@ class Movie(models.Model):
     def __str__(self):
         return self.name
 
-
-class CinemaHall(models.Model):
+class Cinema(models.Model):
     name = models.CharField(max_length=100)
-    location = models.CharField(max_length=60)
+    location = models.CharField(max_length=100)
 
     def __str__(self):
         return self.name
+
+class CinemaHall(models.Model):
+    cinema = models.ForeignKey(Cinema, on_delete=models.PROTECT)
+    name = models.CharField(max_length=60)
+
+    def __str__(self):
+        return f"{self.cinema} - {self.name}"
 
 
 class Seat(models.Model):
     name = models.CharField(max_length=10)
     cinemahall = models.ForeignKey(CinemaHall, on_delete=models.CASCADE)
+    cinema = models.ForeignKey(Cinema, on_delete=models.CASCADE)
 
+    class Meta:
+        unique_together = ("cinemahall", "name", "cinema")
+        
     def __str__(self):
         return self.name
 
