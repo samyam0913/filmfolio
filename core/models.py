@@ -31,8 +31,11 @@ class Show(models.Model):
     show_time = models.DateTimeField()
     price = models.PositiveIntegerField()
 
+    class Meta:
+            unique_together = ("cinemahall", "movie", "show_time")
+
     def __str__(self):
-        return f"{self.movie} - {self.cinemahall}"
+        return f"{self.movie} - {self.cinemahall} - {self.show_time}"
 
 
 class Reservation(models.Model):
@@ -42,3 +45,6 @@ class Reservation(models.Model):
 
     class Meta:
         unique_together = ("show", "seat")
+
+    def __str__(self):
+        return self.customer.first_name

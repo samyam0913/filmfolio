@@ -3,6 +3,16 @@ from .models import *
 
 admin.site.register(Movie)
 admin.site.register(CinemaHall)
-admin.site.register(Seat)
-admin.site.register(Show)
-admin.site.register(Reservation)
+
+
+@admin.register(Seat)
+class SeatAdmin(admin.ModelAdmin):
+    list_display = ["name", "cinemahall"]
+
+@admin.register(Show)
+class ShowAdmin(admin.ModelAdmin):
+    list_display = ["cinemahall", "movie", "show_time", "price"]
+
+@admin.register(Reservation)
+class ReservationAdmin(admin.ModelAdmin):
+    list_display = ["customer", "show", "seat"]
