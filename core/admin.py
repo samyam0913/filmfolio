@@ -1,8 +1,11 @@
 from django.contrib import admin
 from .models import *
 
-admin.site.register(Movie)
 admin.site.register(Cinema)
+
+@admin.register(Movie)
+class MovieAdmin(admin.ModelAdmin):
+    list_display = ["name", "release_date"]
 
 @admin.register(CinemaHall)
 class CinemaHallAdmin(admin.ModelAdmin):
