@@ -14,13 +14,11 @@ def home(request):
 def movie_detail(request, pk):
     movie = Movie.objects.get(pk=pk)
     shows = Show.objects.filter(movie=movie).order_by('show_time')
-    print(shows)
 
     context = {
         'movie': movie,
         'shows': shows
     }
-    print(context)
-    
+
     return render(request, 'core/movie_detail.html', context)
     
