@@ -1,10 +1,10 @@
-# 🎬 Filmfolio
+# Filmfolio
 
-Filmfoliois a Django-based movie ticket booking platform designed to simplify the movie discovery and ticket reservation experience. Users can explore movies, browse available shows, interactively select seats, and book tickets through an integrated online payment system.
+**Filmfolio** is a Django-based movie ticket booking platform designed to simplify the movie discovery and ticket reservation experience. Users can explore movies, browse available shows, interactively select seats, and book tickets through an integrated online payment system.
 
 The platform combines movie discovery, seamless booking, secure payments, and digital ticket generation into a unified experience.
 
-## ✨ Features
+## Features
 
 - **Movie Discovery** – Browse available movies and explore detailed information about each movie.
 - **Show Scheduling** – View available showtimes and screening details.
@@ -17,7 +17,7 @@ The platform combines movie discovery, seamless booking, secure payments, and di
 - **User Authentication** – Support user registration, login, and account management.
 - **Booking Management** – Manage reservations and access booking information.
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 | Category | Technology |
 |---|---|
@@ -31,7 +31,7 @@ The platform combines movie discovery, seamless booking, secure payments, and di
 | Frontend | HTML, CSS, JavaScript |
 | Version Control | Git, GitHub |
 
-## 📸 Application Highlights
+## Application Highlights
 
 Filmfolio brings together essential movie ticket booking functionalities, focusing on a straightforward booking journey:
 
@@ -43,7 +43,7 @@ Filmfolio brings together essential movie ticket booking functionalities, focusi
 6. Receive a digital ticket containing a QR code.
 7. Get booking confirmation and ticket details through email.
 
-## 🎯 Project Objectives
+## Project Objectives
 
 - Build a practical, full-stack web application using Django.
 - Implement a complete movie ticket booking workflow.
@@ -53,7 +53,7 @@ Filmfolio brings together essential movie ticket booking functionalities, focusi
 - Generate and deliver digital tickets.
 - Apply real-world backend development concepts, including authentication, database relationships, and transaction handling.
 
-## 🚀 Future Improvements
+## Future Improvements
 
 - Movie ratings and reviews.
 - Advanced movie filtering and search.
@@ -62,7 +62,7 @@ Filmfolio brings together essential movie ticket booking functionalities, focusi
 - Improved booking concurrency and seat reservation handling.
 - Deployment with production-ready infrastructure.
 
-## 📄 License
+## License
 
 This project is developed for educational and portfolio purposes.
 
