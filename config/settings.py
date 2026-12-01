@@ -127,3 +127,4 @@ MEDIA_URL = 'media/'
 
 MEDIA_ROOT = 'media'
 
+SESSION_COOKIE_AGE = 600

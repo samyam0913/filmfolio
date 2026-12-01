@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filmfolio | Discover Movies</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        cinema: {
+                            bg: '#101010',
+                            card: '#191919',
+                            accent: '#F5B544',
+                            muted: '#929292',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-cinema-bg text-white font-sans min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
+
+            <a href="/" class="font-display text-2xl font-bold tracking-tight">
+                film<span class="text-cinema-accent">folio.</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-9 text-sm text-gray-400">
+                <a href="/" class="text-white hover:text-cinema-accent transition">
+                    Home
+                </a>
+                <a href="#movies" class="hover:text-cinema-accent transition">
+                    Movies
+                </a>
+                <a href="#" class="hover:text-cinema-accent transition">
+                    My Bookings
+                </a>
+            </div>
+
+            <a href="{% url "login" %}" class="bg-cinema-accent text-black px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-amber-400 transition">
+                Sign In
+            </a>
+
+        </div>
+    </nav>
+
+    <!-- Main Section -->
+    <main id="movies" class="max-w-7xl mx-auto px-6 lg:px-10 pb-24">
+
+        {% block main_content %}
+        {% endblock main_content%}
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10">
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 py-8 flex flex-col sm:flex-row justify-between items-center gap-3">
+
+            <p class="font-display text-lg font-bold">
+                film<span class="text-cinema-accent">folio.</span>
+            </p>
+
+            <p class="text-gray-600 text-xs">
+                &copy; {% now "Y" %} Filmfolio. Made for movie lovers. <br/> With ❤️ by: <b> Samyam Giri </b>
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
