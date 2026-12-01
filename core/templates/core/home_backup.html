@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filmfolio | Discover Movies</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        cinema: {
+                            bg: '#101010',
+                            card: '#191919',
+                            accent: '#F5B544',
+                            muted: '#929292',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-cinema-bg text-white font-sans min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
+
+            <a href="/" class="font-display text-2xl font-bold tracking-tight">
+                film<span class="text-cinema-accent">folio.</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-9 text-sm text-gray-400">
+                <a href="/" class="text-white hover:text-cinema-accent transition">
+                    Home
+                </a>
+                <a href="#movies" class="hover:text-cinema-accent transition">
+                    Movies
+                </a>
+                <a href="#" class="hover:text-cinema-accent transition">
+                    My Bookings
+                </a>
+            </div>
+
+            <a href="#" class="bg-cinema-accent text-black px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-amber-400 transition">
+                Sign In
+            </a>
+
+        </div>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-12">
+
+        <div class="max-w-2xl">
+
+            <p class="text-cinema-accent text-xs font-bold tracking-[0.25em] uppercase mb-5">
+                Your next movie date starts here
+            </p>
+
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-tight tracking-tight">
+                Stories worth<br>
+                <span class="text-cinema-accent">watching.</span>
+            </h1>
+
+            <p class="text-gray-400 mt-6 text-base leading-relaxed max-w-lg">
+                Discover what's playing, explore your favorites, and reserve
+                your seats for an unforgettable cinema experience.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Movie Section -->
+    <main id="movies" class="max-w-7xl mx-auto px-6 lg:px-10 pb-24">
+
+        <!-- Section Heading -->
+        <div class="flex items-end justify-between mb-8">
+
+            <div>
+                <p class="text-gray-500 text-xs uppercase tracking-[0.2em] mb-2">
+                    Explore the collection
+                </p>
+
+                <h2 class="font-display text-2xl sm:text-3xl font-semibold">
+                    Now Showing
+                </h2>
+            </div>
+
+            <span class="text-sm text-gray-500">
+                {{ movies|length }} movies
+            </span>
+
+        </div>
+
+
+        <!-- Check Whether Movies Exist -->
+        {% if movies %}
+
+            <!-- Movie Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7">
+
+                {% for movie in movies %}
+
+                    <article class="group bg-cinema-card rounded-xl overflow-hidden border border-white/5 hover:border-cinema-accent/40 transition duration-300">
+
+                        <!-- Movie Poster -->
+                        <div class="relative aspect-[3/4] overflow-hidden bg-neutral-800">
+
+                            {% if movie.poster %}
+                                <img
+                                    src="{{ movie.poster.url }}"
+                                    alt="{{ movie.name }}"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                            {% else %}
+                                <div class="w-full h-full flex items-center justify-center text-gray-600">
+                                    <span class="font-display text-lg">
+                                        No poster available
+                                    </span>
+                                </div>
+                            {% endif %}
+
+                            <!-- Genre Badge -->
+                            <div class="absolute top-4 left-4">
+                                <span class="bg-black/70 backdrop-blur-md text-cinema-accent text-xs font-semibold px-3 py-1.5 rounded-full">
+                                    {{ movie.genre }}
+                                </span>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Movie Details -->
+                        <div class="p-5">
+
+                            <h3 class="font-display text-xl font-semibold truncate group-hover:text-cinema-accent transition">
+                                {{ movie.name }}
+                            </h3>
+
+                            <p class="text-gray-500 text-sm mt-2">
+                                {{ movie.release_date }}
+                            </p>
+
+                            <div class="border-t border-white/10 mt-5 pt-4 flex items-center justify-between">
+
+                                <span class="text-xs text-gray-500 uppercase tracking-wider">
+                                    Filmfolio Cinema
+
+                                </span>
+
+                                <a href="{% url 'movie_detail' pk=movie.pk%}"{% comment %} movie.id instead of pk=movie.pk{% endcomment %} class="text-sm font-semibold text-cinema-accent hover:text-amber-300 transition">
+                                    Book Tickets <span aria-hidden="true">&rarr;</span> 
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+
+        {% else %}
+
+            <!-- Empty State: No Movies Available -->
+            <div class="py-24 px-6 text-center border border-dashed border-white/10 rounded-xl bg-cinema-card/40">
+
+                <div class="text-5xl mb-6">
+                    🎬
+                </div>
+
+                <h3 class="font-display text-2xl font-semibold text-gray-200">
+                    No Shows Available
+                </h3>
+
+                <p class="text-gray-500 text-sm mt-3 max-w-md mx-auto leading-relaxed">
+                    There are currently no movies or shows available.
+                    Please check back later for exciting new releases!
+                </p>
+
+                <a href="/" class="inline-block mt-7 px-5 py-2.5 rounded-lg bg-cinema-accent text-black text-sm font-semibold hover:bg-amber-400 transition">
+                    Back to Home
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10">
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 py-8 flex flex-col sm:flex-row justify-between items-center gap-3">
+
+            <p class="font-display text-lg font-bold">
+                film<span class="text-cinema-accent">folio.</span>
+            </p>
+
+            <p class="text-gray-600 text-xs">
+                &copy; {% now "Y" %} Filmfolio. Made for movie lovers. <br/> With ❤️ by: <b> Samyam Giri </b>
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

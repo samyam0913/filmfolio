@@ -1,72 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ movie.name }} | Filmfolio</title>
+{% extends "core/base.html" %}
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['DM Sans', 'sans-serif'],
-                        display: ['Space Grotesk', 'sans-serif'],
-                    },
-                    colors: {
-                        cinema: {
-                            bg: '#101010',
-                            card: '#191919',
-                            accent: '#F5B544',
-                            muted: '#929292',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-</head>
-
-<body class="bg-cinema-bg text-white font-sans min-h-screen">
-
-    <!-- Navbar -->
-    <nav class="border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
-
-            <a href="/" class="font-display text-2xl font-bold tracking-tight">
-                film<span class="text-cinema-accent">folio.</span>
-            </a>
-
-            <div class="hidden md:flex items-center gap-9 text-sm text-gray-400">
-                <a href="/" class="hover:text-cinema-accent transition">
-                    Home
-                </a>
-                <a href="/#movies" class="hover:text-cinema-accent transition">
-                    Movies
-                </a>
-                <a href="#" class="hover:text-cinema-accent transition">
-                    My Bookings
-                </a>
-            </div>
-
-            <a href="#" class="bg-cinema-accent text-black px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-amber-400 transition">
-                Sign In
-            </a>
-
-        </div>
-    </nav>
-
-
-    <!-- Breadcrumb -->
-    <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-8">
+{% block main_content %}
+    <div class="max-w-7xl mx-auto pt-8 pb-6">
         <div class="flex items-center gap-2 text-sm text-gray-500">
             <a href="/" class="hover:text-cinema-accent transition">
                 Home
@@ -86,11 +21,7 @@
         </div>
     </div>
 
-
-    <!-- Movie Details Section -->
-    <main class="max-w-7xl mx-auto px-6 lg:px-10 pt-10 pb-20">
-
-        <section class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 items-start">
+    <section class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 items-start">
 
             <!-- Movie Poster -->
             <div class="md:col-span-4 lg:col-span-4">
@@ -259,7 +190,7 @@
                                         </svg>
 
                                         <span class="text-sm">
-                                            {{ show.date }}
+                                            {{ show.show_time|date:"F j, Y" }}
                                         </span>
 
                                     </div>
@@ -274,13 +205,24 @@
                                         </svg>
 
                                         <h3 class="font-display text-2xl font-semibold">
-                                            {{ show.time }}
+                                            {{ show.show_time|date:"g:i A"}}
                                         </h3>
 
                                     </div>
 
                                 </div>
+                                
+                                <!-- Cinema Hall -->
+                                <div class="flex items-center gap-3 text-gray-400 mb-3">
 
+                                    <svg class="w-5 h-5 text-cinema-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 9h.01M15 9h.01" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+
+                                    <span class="text-sm">
+                                        {{ show.cinemahall.cinema.name }}
+                                    </span>
+                                </div>
 
                                 <!-- Booking Action -->
                                 <div class="sm:text-right">
@@ -290,7 +232,7 @@
                                     </p>
 
                                     <a
-                                        href="{% url 'book_tickets' pk=show.pk %}"
+                                        href=""
                                         class="inline-flex items-center justify-center gap-2 bg-cinema-accent text-black px-6 py-3 rounded-lg text-sm font-bold hover:bg-amber-400 transition w-full sm:w-auto"
                                     >
                                         Book Now
@@ -346,25 +288,4 @@
 
         </div>
 
-    </main>
-
-
-    <!-- Footer -->
-    <footer class="border-t border-white/10">
-
-        <div class="max-w-7xl mx-auto px-6 lg:px-10 py-8 flex flex-col sm:flex-row justify-between items-center gap-3">
-
-            <p class="font-display text-lg font-bold">
-                film<span class="text-cinema-accent">folio.</span>
-            </p>
-
-            <p class="text-gray-600 text-xs">
-                &copy; {% now "Y" %} Filmfolio. Made for movie lovers. With ❤️ by: <b> Samyam Giri </b>
-            </p>
-
-        </div>
-
-    </footer>
-
-</body>
-</html>
+{% endblock main_content %}
