@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect
+from django.utils import timezone
 
 from core.forms import RegisterForm
 from django.contrib.auth.models import User 
@@ -7,7 +8,10 @@ from django.contrib.auth import login, logout, authenticate
 from .models import Movie, Show
 
 def home(request):
-    latest_movies = Movie.objects.order_by('release_date')[:8]
+    latest_movies = Movie.objects.filter(
+        show__show_time__gt=timezone.now()
+    ).distinct().order_by('release_date')[:10]
+    # latest_movies = Movie.objects.order_by('release_date')[:10]
 
     context = {
         'movies': latest_movies
@@ -18,7 +22,20 @@ def home(request):
 
 def movie_detail(request, pk):
     movie = Movie.objects.get(pk=pk)
-    shows = Show.objects.filter(movie=movie).order_by('show_time')
+    shows = Show.objects.filter(
+        movie=movie,
+        show_time__gt=timezone.now()
+    ).order_by('show_time')
+
+    now = timezone.now()
+
+    for show in shows:
+        remaining = show.show_time - now
+        total_minutes = int(remaining.total_seconds() // 60)
+
+        show.remaining_days = total_minutes // (24 * 60)
+        show.remaining_hours = (total_minutes % (24 * 60)) // 60
+        show.remaining_minutes = total_minutes % 60
 
     context = {
         'movie': movie,
@@ -81,3 +98,16 @@ def login_view(request):
 def logout_view(request):
     logout(request)
     return redirect('movie_list')
+
+
+def hall_seats_view(request, show_id):
+    # show = Show.objects.get(id=show_id)
+    # seats = show.cinemahall.seat_set.all()
+
+    # context = {
+    #     'show': show,
+    #     'seats': seats
+    # }
+
+    # return render(request, 'core/hall_seats.html', context)
+    print('show_id')

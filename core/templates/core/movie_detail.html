@@ -210,6 +210,30 @@
 
                                     </div>
 
+                                    
+                                    <!-- Time Remaining -->
+                                    <div class="mt-4 inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-cinema-accent/10 border border-cinema-accent/20">
+
+                                        <svg class="w-4 h-4 text-cinema-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <circle cx="12" cy="12" r="9" stroke-width="1.7"/>
+                                            <path d="M12 7v5l3 2" stroke-width="1.7" stroke-linecap="round"/>
+                                        </svg>
+
+                                        <span class="text-xs text-cinema-accent font-semibold">
+                                            {% if show.remaining_days > 0 %}
+                                                {{ show.remaining_days }} days
+                                            {% endif %}
+
+                                            {% if show.remaining_hours > 0 %}
+                                                {{ show.remaining_hours }} hours
+                                            {% endif %}
+
+                                            {{ show.remaining_minutes }} min remaining
+                                        </span>
+
+                                    </div>
+
+
                                 </div>
                                 
                                 <!-- Cinema Hall -->
@@ -232,7 +256,7 @@
                                     </p>
 
                                     <a
-                                        href=""
+                                        href="{% url 'hall_seats' show.id %}"
                                         class="inline-flex items-center justify-center gap-2 bg-cinema-accent text-black px-6 py-3 rounded-lg text-sm font-bold hover:bg-amber-400 transition w-full sm:w-auto"
                                     >
                                         Book Now
