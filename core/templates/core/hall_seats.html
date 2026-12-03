@@ -1,0 +1,474 @@
+
+{% extends "core/base.html" %}
+
+{% block main_content %}
+
+<div class="pt-12 pb-16">
+
+    <!-- Page Heading -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+
+        <div>
+            <div class="flex items-center gap-2 text-cinema-accent text-xs font-bold uppercase tracking-[0.2em] mb-3">
+                <span class="w-8 h-[1px] bg-cinema-accent"></span>
+                Seat Selection
+            </div>
+
+            <h1 class="font-display text-3xl md:text-4xl font-bold mb-3">
+                Choose Your <span class="text-cinema-accent">Seats.</span>
+            </h1>
+
+            <p class="text-gray-500 text-sm">
+                Select your preferred seats and get ready for the movie.
+            </p>
+        </div>
+
+        <a href="{% url 'movie_detail' show.movie.id %}"
+           class="text-gray-400 hover:text-cinema-accent text-sm transition flex items-center gap-2">
+
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 width="17" height="17"
+                 viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6"/>
+            </svg>
+
+            Back to movie
+
+        </a>
+
+    </div>
+
+
+    <!-- Movie / Show Information -->
+    <div class="bg-cinema-card border border-white/10 rounded-2xl p-6 md:p-8 mb-12">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+            <!-- Movie -->
+            <div>
+                <p class="text-gray-500 text-xs uppercase tracking-widest mb-2">
+                    Movie
+                </p>
+
+                <h3 class="font-display text-lg font-bold">
+                    {{ show.movie.name }}
+                </h3>
+
+                <p class="text-gray-500 text-sm mt-1">
+                    {{ show.movie.genre }}
+                </p>
+            </div>
+
+            <!-- Cinema -->
+            <div>
+                <p class="text-gray-500 text-xs uppercase tracking-widest mb-2">
+                    Cinema
+                </p>
+
+                <h3 class="font-display text-lg font-bold">
+                    {{ show.cinemahall.cinema.name }}
+                </h3>
+
+                <p class="text-gray-500 text-sm mt-1">
+                    {{ show.cinemahall.cinema.location }}
+                </p>
+            </div>
+
+            <!-- Hall -->
+            <div>
+                <p class="text-gray-500 text-xs uppercase tracking-widest mb-2">
+                    Auditorium
+                </p>
+
+                <h3 class="font-display text-lg font-bold">
+                    {{ show.cinemahall.name }}
+                </h3>
+
+                <p class="text-gray-500 text-sm mt-1">
+                    Cinema Hall
+                </p>
+            </div>
+
+            <!-- Price -->
+            <div>
+                <p class="text-gray-500 text-xs uppercase tracking-widest mb-2">
+                    Ticket Price
+                </p>
+
+                <h3 class="font-display text-2xl font-bold text-cinema-accent">
+                    NPR {{ show.price }}
+                </h3>
+
+                <p class="text-gray-500 text-sm mt-1">
+                    Per seat
+                </p>
+            </div>
+
+        </div>
+
+        <div class="border-t border-white/10 mt-7 pt-5 flex items-center gap-2 text-sm text-gray-400">
+
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 width="17" height="17"
+                 viewBox="0 0 24 24"
+                 fill="none" stroke="#F5B544"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 6v6l4 2"/>
+            </svg>
+
+            {{ show.show_time|date:"D, d M Y" }}
+            <span class="text-gray-600">•</span>
+            {{ show.show_time|date:"h:i A" }}
+
+        </div>
+
+    </div>
+
+
+    <!-- Seat Selection Container -->
+    <div class="bg-cinema-card border border-white/10 rounded-2xl p-5 md:p-10">
+
+        <!-- Section Heading -->
+        <div class="text-center mb-12">
+
+            <h2 class="font-display text-xl md:text-2xl font-bold">
+                Select Your Seats
+            </h2>
+
+            <p class="text-gray-500 text-sm mt-2">
+                Find your perfect spot in the cinema.
+            </p>
+
+        </div>
+
+
+        <!-- Cinema Screen -->
+        <div class="max-w-2xl mx-auto mb-16">
+
+            <div class="relative">
+
+                <!-- Screen Glow -->
+                <div class="absolute inset-x-12 -top-3 h-10 bg-cinema-accent/20 blur-2xl rounded-full"></div>
+
+                <!-- Screen SVG -->
+                <svg viewBox="0 0 700 105"
+                     class="w-full relative"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <defs>
+                        <linearGradient id="screenGradient" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="100%" stop-color="#929292"/>
+                        </linearGradient>
+
+                        <linearGradient id="screenEdge" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#F5B544" stop-opacity="0"/>
+                            <stop offset="50%" stop-color="#F5B544"/>
+                            <stop offset="100%" stop-color="#F5B544" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+
+                    <path d="M55 15 Q350 65 645 15"
+                          stroke="url(#screenGradient)"
+                          stroke-width="7"
+                          fill="none"
+                          stroke-linecap="round"/>
+
+                    <path d="M55 15 Q350 65 645 15"
+                          stroke="url(#screenEdge)"
+                          stroke-width="2"
+                          fill="none"
+                          stroke-linecap="round"/>
+
+                    <text x="350" y="91"
+                          fill="#929292"
+                          font-size="13"
+                          letter-spacing="5"
+                          text-anchor="middle"
+                          font-family="sans-serif">
+                        SCREEN
+                    </text>
+
+                </svg>
+
+            </div>
+
+            <p class="text-center text-gray-600 text-[10px] uppercase tracking-[0.3em] mt-1">
+                All eyes this way
+            </p>
+
+        </div>
+
+
+        <!-- Seat Legend -->
+        <div class="flex flex-wrap justify-center gap-x-8 gap-y-4 mb-12">
+
+            <div class="flex items-center gap-2">
+                <div class="w-5 h-5 rounded-md border border-white/20 bg-white/5"></div>
+                <span class="text-gray-400 text-xs">Available</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <div class="w-5 h-5 rounded-md bg-cinema-accent"></div>
+                <span class="text-gray-400 text-xs">Selected</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <div class="w-5 h-5 rounded-md bg-gray-700 border border-gray-600"></div>
+                <span class="text-gray-400 text-xs">Booked</span>
+            </div>
+
+        </div>
+
+
+        <!-- Seats -->
+        <div class="max-w-3xl mx-auto overflow-x-auto pb-4">
+
+            <div class="min-w-[520px]">
+
+                <div class="space-y-5">
+
+                    {% regroup seats by name.0 as seat_rows %}
+
+                    {% for row in seat_rows %}
+
+                        <div class="flex items-center justify-center gap-3 md:gap-5">
+
+                            <!-- Row Label -->
+                            <span class="w-6 text-center text-xs font-bold text-cinema-accent">
+                                {{ row.grouper }}
+                            </span>
+
+                            <!-- Seats in Row -->
+                            <div class="flex items-center justify-center gap-2 md:gap-3 flex-wrap">
+
+                                {% for seat in row.list %}
+
+                                    <div class="group relative">
+
+                                        
+                                        <div
+                                            class="seat-item w-11 h-12 rounded-lg border border-white/15 bg-white/5 hover:border-cinema-accent hover:bg-cinema-accent/10 transition flex flex-col items-center justify-center gap-0.5 cursor-pointer"
+                                            data-seat-name="{{ seat.name }}"
+                                        >
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                width="17"
+                                                height="17"
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="1.6"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                class="text-gray-400 group-hover:text-cinema-accent transition">
+
+                                                <path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/>
+                                                <rect x="3" y="11" width="18" height="9" rx="2"/>
+                                                <path d="M7 20v2M17 20v2"/>
+
+                                            </svg>
+
+                                            <span class="text-[10px] font-semibold text-gray-300 group-hover:text-cinema-accent transition">
+                                                {{ seat.name }}
+                                            </span>
+
+                                        </div>
+
+
+                                        <!-- Seat Tooltip -->
+                                        <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 opacity-0 group-hover:opacity-100 transition pointer-events-none z-10">
+
+                                            <div class="bg-black border border-white/10 rounded-md px-3 py-1.5 whitespace-nowrap text-xs text-white shadow-xl">
+                                                Seat {{ seat.name }}
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                {% endfor %}
+
+                            </div>
+
+                            <!-- Row Label -->
+                            <span class="w-6 text-center text-xs font-bold text-cinema-accent">
+                                {{ row.grouper }}
+                            </span>
+
+                        </div>
+
+                    {% empty %}
+
+                        <p class="text-center text-gray-500 py-10">
+                            No seats are available in this hall yet.
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Bottom Information -->
+
+        <div class="border-t border-white/10 mt-12 pt-8">
+
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+
+                <div>
+                    <p class="text-gray-400 text-sm font-semibold">
+                        Selected Seats
+                    </p>
+
+                    <p id="selected-seats" class="text-cinema-accent text-sm mt-2">
+                        No seats selected
+                    </p>
+
+                    <p class="text-gray-500 text-xs mt-2">
+                        <span id="selected-count">0</span> seats selected
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center gap-4">
+
+                    <div class="text-right">
+                        <p class="text-gray-500 text-xs">
+                            Total Amount
+                        </p>
+
+                        <p class="text-2xl font-display font-bold text-cinema-accent">
+                            NPR <span id="total-price">0</span>
+                        </p>
+                    </div>
+
+                    <button
+                        id="continue-booking"
+                        disabled
+                        class="bg-cinema-accent text-black px-6 py-3 rounded-lg text-sm font-bold hover:bg-amber-400 transition disabled:opacity-40 disabled:cursor-not-allowed"
+                    >
+                        Continue
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Get all seat elements
+    const seats = document.querySelectorAll(".seat-item");
+
+    // Summary elements
+    const selectedSeatsDisplay = document.getElementById("selected-seats");
+    const selectedCountDisplay = document.getElementById("selected-count");
+    const totalPriceDisplay = document.getElementById("total-price");
+    const continueButton = document.getElementById("continue-booking");
+
+    // Ticket price from Django template
+    const ticketPrice = Number("{{ show.price }}");
+
+    // Store selected seat names
+    const selectedSeats = new Set();
+
+
+    // Handle seat click
+    seats.forEach(function (seat) {
+
+        seat.addEventListener("click", function () {
+
+            const seatName = seat.dataset.seatName;
+
+            if (selectedSeats.has(seatName)) {
+
+                // Deselect seat
+                selectedSeats.delete(seatName);
+
+                seat.classList.remove(
+                    "bg-cinema-accent",
+                    "border-cinema-accent"
+                );
+
+                seat.classList.add(
+                    "bg-white/5",
+                    "border-white/15"
+                );
+
+                // Restore icon and text colors
+                seat.querySelector("svg").classList.remove("text-black");
+
+                seat.querySelector("span").classList.remove("text-black");
+
+
+            } else {
+
+                // Select seat
+                selectedSeats.add(seatName);
+
+                seat.classList.remove(
+                    "bg-white/5",
+                    "border-white/15"
+                );
+
+                seat.classList.add(
+                    "bg-cinema-accent",
+                    "border-cinema-accent"
+                );
+
+                // Change icon and text colors
+                seat.querySelector("svg").classList.add("text-black");
+
+                seat.querySelector("span").classList.add("text-black");
+
+            }
+
+            // Update summary
+            updateSummary();
+
+        });
+
+    });
+
+
+    // Update selected seats and total price
+    function updateSummary() {
+
+        const count = selectedSeats.size;
+
+        const total = count * ticketPrice;
+
+        selectedSeatsDisplay.textContent = count > 0
+            ? Array.from(selectedSeats).join(", ")
+            : "No seats selected";
+
+        selectedCountDisplay.textContent = count;
+
+        totalPriceDisplay.textContent = total.toLocaleString("en-IN");
+
+        // Enable/disable continue button
+        continueButton.disabled = count === 0;
+
+    }
+
+});
+
+</script>
+
+{% endblock main_content %}

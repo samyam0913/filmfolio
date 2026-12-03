@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.utils import timezone
 
 from core.forms import RegisterForm
@@ -6,6 +6,7 @@ from django.contrib.auth.models import User
 from django.contrib.auth import login, logout, authenticate
 
 from .models import Movie, Show
+import re
 
 def home(request):
     latest_movies = Movie.objects.filter(
@@ -110,4 +111,20 @@ def hall_seats_view(request, show_id):
     # }
 
     # return render(request, 'core/hall_seats.html', context)
-    print('show_id')
+    show = get_object_or_404(Show, pk=show_id)
+    # print(show.cinemahall.seat_set.all())  
+    # seats = show.cinemahall.seats.all().order_by('name')
+    
+    seats = sorted(
+        show.cinemahall.seats.all(),
+        key=lambda seat: (
+            seat.name[0],
+            int(re.search(r'\d+', seat.name).group())
+        )
+    )    
+    context = {
+        'show': show,
+        'seats': seats
+        
+    }  
+    return render(request, 'core/hall_seats.html', context)
